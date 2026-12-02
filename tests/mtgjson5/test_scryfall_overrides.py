@@ -189,3 +189,20 @@ class TestApplyScryfallOverrides:
         assert result.schema["tcgplayerId"] == pl.Int64
         assert result.filter(pl.col("scryfallId") == "aaa-111")["tcgplayerId"].item() == 733563
         assert result.filter(pl.col("scryfallId") == "bbb-222")["tcgplayerId"].item() == 555
+
+    def test_finishes_list_override(self) -> None:
+        """A list-valued finishes override adds a finish Scryfall is missing.
+
+        apply_scryfall_overrides runs before add_sku_ids, so per-finish SKU ids
+        pick up the corrected finishes.
+        """
+        lf = pl.LazyFrame(
+            {"scryfallId": ["aaa-111", "bbb-222"], "finishes": [["nonfoil"], ["nonfoil", "foil"]]},
+            schema={"scryfallId": pl.String, "finishes": pl.List(pl.String)},
+        )
+        ctx = PipelineContext.for_testing(scryfall_overrides={"aaa-111": {"finishes": ["nonfoil", "foil"]}})
+        result = apply_scryfall_overrides(lf, ctx).collect()
+
+        assert result.schema["finishes"] == pl.List(pl.String)
+        assert result.filter(pl.col("scryfallId") == "aaa-111")["finishes"].to_list() == [["nonfoil", "foil"]]
+        assert result.filter(pl.col("scryfallId") == "bbb-222")["finishes"].to_list() == [["nonfoil", "foil"]]
