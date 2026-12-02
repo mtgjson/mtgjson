@@ -290,7 +290,6 @@ _IDENTIFIERS_EMPTY: dict[str, Any] = {
     "tcgplayerAlternativeFoilProductId": None,
     "tcgplayerEtchedProductId": None,
     "tcgplayerProductId": None,
-    "tntId": None,
 }
 
 _LEGALITIES_EMPTY: dict[str, Any] = {

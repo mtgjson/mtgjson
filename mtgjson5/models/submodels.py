@@ -310,11 +310,6 @@ class Identifiers(TypedDict, total=False):
             "introduced": "v5.3.0",
             "optional": True,
         },
-        "tntId": {
-            "description": "The [Troll and Toad](https://www.trollandtoad.com/) identifier.",
-            "introduced": "v5.2.2",
-            "optional": True,
-        },
     }
 
     # Sealed product identifiers
@@ -325,7 +320,6 @@ class Identifiers(TypedDict, total=False):
     miniaturemarketId: str
     mvpId: str
     scgId: str
-    tntId: str
     # Card identifiers
     cardKingdomEtchedId: str
     cardKingdomFoilId: str
