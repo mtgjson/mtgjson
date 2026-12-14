@@ -1827,6 +1827,7 @@ class EnumValuesAssembler(Assembler):
         "finishes",
         "frameEffects",
         "frameVersion",
+        "gameChangerCategory",
         "language",
         "layout",
         "promoTypes",

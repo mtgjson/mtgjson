@@ -175,6 +175,7 @@ Extends CardBase with oracle-level properties:
 | `hasAlternativeDeckLimit` | bool? | Relentless Rats |
 | `isReserved` | bool? | Reserved list |
 | `isGameChanger` | bool? | Game changer card |
+| `gameChangerCategory` | str? | Game changer category |
 | `printings` | list[str]? | Set codes |
 | `purchaseUrls` | PurchaseUrls? | Purchase links |
 | `relatedCards` | RelatedCards? | Related cards |

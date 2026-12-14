@@ -62,6 +62,7 @@ SCRYFALL_TO_PIPELINE: dict[str, str] = {
     "hand_modifier": "handModifier",
     "life_modifier": "lifeModifier",
     "game_changer": "gameChanger",
+    "game_changer_category": "gameChangerCategory",
     "edhrec_rank": "edhrecRank",
     "penny_rank": "pennyRank",
     "set_type": "setType",
