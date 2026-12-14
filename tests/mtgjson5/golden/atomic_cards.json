@@ -78,9 +78,11 @@
       ],
       "convertedManaCost": 3.0,
       "firstPrinting": "TS2",
+      "gameChangerCategory": "advantage",
       "identifiers": {
         "scryfallOracleId": "oracle-sorcerer"
       },
+      "isGameChanger": true,
       "layout": "normal",
       "legalities": {
         "commander": "Legal",

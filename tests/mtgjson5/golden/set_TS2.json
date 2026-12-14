@@ -69,10 +69,12 @@
         "nonfoil"
       ],
       "frameVersion": "2015",
+      "gameChangerCategory": "advantage",
       "identifiers": {
         "scryfallId": "sf-sorcerer",
         "scryfallOracleId": "oracle-sorcerer"
       },
+      "isGameChanger": true,
       "language": "English",
       "layout": "normal",
       "legalities": {

@@ -475,6 +475,9 @@ class ScryfallCard(BaseModel):
     defense: str | None = Field(default=None, description="This face's defense.")
     edhrec_rank: int | None = Field(default=None, description="This card's rank/popularity on EDHREC.")
     game_changer: bool | None = Field(default=None, description="True if on the Commander Game Changer list.")
+    game_changer_category: str | None = Field(
+        default=None, description="This card's category on the Commander Game Changer list."
+    )
     hand_modifier: str | None = Field(default=None, description="This card's hand modifier if Vanguard.")
     keywords: list[str] = Field(description="Keywords that this card uses.")
     layout: Layout = Field(description="A code for this card's layout.")

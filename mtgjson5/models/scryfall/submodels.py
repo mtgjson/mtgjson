@@ -284,6 +284,7 @@ class ScryfallCard(TypedDict, total=False):
     edhrec_rank: int
     penny_rank: int
     game_changer: bool
+    game_changer_category: str
     preview: ScryfallPreview
     resource_id: str
 
@@ -397,6 +398,7 @@ SCRYFALL_TO_MTGJSON_FIELDS: dict[str, str] = {
     "nonfoil_only": "isNonFoilOnly",
     "content_warning": "hasContentWarning",
     "game_changer": "isGameChanger",
+    "game_changer_category": "gameChangerCategory",
     "attraction_lights": "attractionLights",
 }
 

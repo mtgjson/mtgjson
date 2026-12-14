@@ -336,6 +336,15 @@ class CardAtomicBase(CardBase):
         description="If the card is a part of the [game changers](https://mtg.wiki/page/Game_Changers) commander list.",
         json_schema_extra={"introduced": "v5.2.2", "optional": True},
     )
+    game_changer_category: str | None = Field(
+        default=None,
+        alias="gameChangerCategory",
+        description=(
+            "The category of a card on the [game changers](https://mtg.wiki/page/Game_Changers) commander list, "
+            "such as `fastmana` or `tutor`."
+        ),
+        json_schema_extra={"introduced": "v5.3.2", "optional": True, "enum_key": "gameChangerCategory"},
+    )
 
     # Printings
     printings: list[str] | None = Field(

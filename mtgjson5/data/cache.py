@@ -703,6 +703,7 @@ class GlobalCache:
         optional_columns = {
             "defense": pl.Utf8,
             "flavor_name": pl.Utf8,
+            "game_changer_category": pl.Utf8,
         }
         missing_cols = []
         for col_name, dtype in optional_columns.items():
