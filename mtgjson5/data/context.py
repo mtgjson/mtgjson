@@ -447,8 +447,8 @@ class PipelineContext:
 
     @property
     def sets_to_build(self) -> set[str] | None:
-        """Set of set codes to build."""
-        if not self.args:
+        """Set of set codes to build, or None to build every set in cards_lf."""
+        if not self.args or self.all_sets:
             return None
         arg_sets = getattr(self.args, "sets", None)
         sets = get_expanded_set_codes(arg_sets)
