@@ -559,29 +559,38 @@ def get_expanded_set_codes(
     in order to selectively build Decks and other potentially cross-set products
     Returns:
         List of uppercase set codes (original + expanded by release date).
+        Requested codes are always kept, even when Scryfall does not list them
+        or _fetch_scryfall_sets() filters out their set type; that filter only
+        limits which sets expansion adds.
     """
-    sets_lf = _fetch_scryfall_sets()
+    sets_lf = _fetch_scryfall_sets().with_columns(
+        pl.col("code").str.to_uppercase(),
+        pl.col("parent_set_code").str.to_uppercase(),
+    )
 
     # return all sets if None
     if set_codes is None:
         return sets_lf.select("code").collect().to_series().to_list()
 
-    # Normalize to list
-    codes_list: list[str] = [set_codes] if isinstance(set_codes, str) else set_codes
+    # Normalize to a list of uppercase codes, keeping request order
+    raw_codes: list[str] = [set_codes] if isinstance(set_codes, str) else set_codes
+    codes_list = list(dict.fromkeys(code.upper() for code in raw_codes))
 
     # Get release dates for requested sets
     release_dates = (
         sets_lf.filter(pl.col("code").is_in(codes_list)).select("released_at").unique().collect().to_series()
     )
 
-    # Find all sets with matching release dates, excluding unwanted types
-    return (
+    # Add child sets released with a requested set, plus each requested set's
+    # T{code} token set (some, like TMH1, came out on a different day)
+    expanded = (
         sets_lf.filter(
-            pl.col("released_at").is_in(release_dates)
-            & (pl.col("code").is_in(codes_list) | pl.col("parent_set_code").is_in(codes_list))
+            (pl.col("released_at").is_in(release_dates) & pl.col("parent_set_code").is_in(codes_list))
+            | pl.col("code").is_in([f"T{code}" for code in codes_list])
         )
         .select("code")
         .collect()
         .to_series()
         .to_list()
     )
+    return codes_list + [code for code in expanded if code not in codes_list]
