@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from functools import cached_property
 from typing import TYPE_CHECKING, Any
 
-import orjson
+import meteorjson as orjson
 import polars as pl
 
 from mtgjson5 import constants

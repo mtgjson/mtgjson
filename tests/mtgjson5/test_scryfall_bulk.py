@@ -10,7 +10,7 @@ import os
 import time
 
 import aiohttp
-import orjson
+import meteorjson as orjson
 import pytest
 
 from mtgjson5.providers.scryfall.provider import ScryfallProvider

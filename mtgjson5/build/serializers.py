@@ -11,7 +11,7 @@ import json
 from collections.abc import Iterator
 from typing import Any
 
-import orjson
+import meteorjson as orjson
 import polars as pl
 
 # =============================================================================

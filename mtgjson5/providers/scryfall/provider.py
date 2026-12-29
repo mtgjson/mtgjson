@@ -18,7 +18,7 @@ from typing import IO, Any, cast
 
 import aiohttp
 import ijson
-import orjson
+import meteorjson as orjson
 
 from mtgjson5 import constants
 

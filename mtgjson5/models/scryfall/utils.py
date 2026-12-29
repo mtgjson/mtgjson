@@ -399,7 +399,7 @@ def streaming_to_ndjson(
 
     Returns: Number of rows written
     """
-    import orjson
+    import meteorjson as orjson
 
     total = lf.select(pl.len()).collect().item()
     written = 0

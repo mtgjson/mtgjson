@@ -12,7 +12,7 @@ import pathlib
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
-import orjson
+import meteorjson as orjson
 
 from mtgjson5.models.compiled import EnumValuesFile
 from mtgjson5.models.files import (

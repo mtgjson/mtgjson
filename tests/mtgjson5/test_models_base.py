@@ -198,7 +198,7 @@ class TestMtgjsonFileBase:
 
     def test_write_read_roundtrip(self, tmp_path):
         """Write/read round-trip using orjson."""
-        pytest.importorskip("orjson")
+        pytest.importorskip("meteorjson")
 
         class SimpleFile(MtgjsonFileBase):
             data: dict[str, str]

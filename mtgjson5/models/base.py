@@ -35,7 +35,7 @@ except ImportError:
     pl = None  # type: ignore
 
 try:
-    import orjson
+    import meteorjson as orjson
 except ImportError:
     orjson = None  # type: ignore
 
@@ -412,7 +412,7 @@ class MtgjsonFileBase(PolarsMixin, BaseModel):
     def write(self, path: pathlib.Path, pretty: bool = False) -> None:
         """Write to JSON file with meta before data."""
         if not POLARS_AVAILABLE or orjson is None:
-            raise ImportError("orjson required")
+            raise ImportError("meteorjson required")
         inner_opts = orjson.OPT_SORT_KEYS | (orjson.OPT_INDENT_2 if pretty else 0)
         if getattr(self, "_pre_validated", False):
             # Data already serialized as dicts — skip model_dump() overhead
@@ -440,7 +440,7 @@ class MtgjsonFileBase(PolarsMixin, BaseModel):
     def read(cls, path: pathlib.Path) -> Self:
         """Read from JSON file."""
         if orjson is None:
-            raise ImportError("orjson required")
+            raise ImportError("meteorjson required")
         with path.open("rb") as f:
             return cls.model_validate(orjson.loads(f.read()))
 

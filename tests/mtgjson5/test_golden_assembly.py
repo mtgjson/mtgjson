@@ -10,7 +10,7 @@ from __future__ import annotations
 import pathlib
 from typing import Any
 
-import orjson
+import meteorjson as orjson
 import pytest
 
 from mtgjson5.build.context import AssemblyContext
