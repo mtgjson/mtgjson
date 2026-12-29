@@ -408,7 +408,7 @@ def ingest_from_orjson(cards: list[ScryfallCard]) -> LazyFrame:
 
         Fastest path when you've already parsed with orjson:
     ```python
-        import orjson
+        import meteorjson as orjson
         from scryfall._ingest import ingest_from_orjson
 
         with open("all-cards.json", "rb") as f:

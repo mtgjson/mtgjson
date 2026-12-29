@@ -119,7 +119,7 @@ class TestGenerateBuildManifest:
 
 def _envelope(data: object, date: str, meta_last: bool = False, pretty: bool = False) -> bytes:
     """Write a file the way MTGJSON's writers do: meta first, or sorted keys (meta last)."""
-    import orjson
+    import meteorjson as orjson
 
     meta = {"date": date, "version": f"5.3.0+{date.replace('-', '')}"}
     opts = orjson.OPT_SORT_KEYS | (orjson.OPT_INDENT_2 if pretty else 0)

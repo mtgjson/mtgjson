@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 import dateutil.relativedelta
-import orjson
+import meteorjson as orjson
 import polars as pl
 
 from mtgjson5 import constants

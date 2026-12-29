@@ -5,7 +5,7 @@ from __future__ import annotations
 import pathlib
 from types import SimpleNamespace
 
-import orjson
+import meteorjson as orjson
 
 from mtgjson5.build.assemble import EnumValuesAssembler
 from mtgjson5.build.context import AssemblyContext

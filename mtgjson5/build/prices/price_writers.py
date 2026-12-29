@@ -12,7 +12,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any, BinaryIO
 
-import orjson
+import meteorjson as orjson
 import polars as pl
 
 from mtgjson5.mtgjson_config import MtgjsonConfig
